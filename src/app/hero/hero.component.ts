@@ -1,6 +1,9 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HeaderComponent } from '../header/header.component';
+import { MessageService } from '../services/message.service';
+import { MessageType } from '../models/message-type';
+
 @Component({
   selector: 'app-hero',
   imports: [HeaderComponent, FormsModule],
@@ -12,4 +15,9 @@ export class HeroComponent {
   public date = '';
   public participants = '';
 
+  constructor(public messageService: MessageService) {}
+
+  public onSearchClick(): void {
+    this.messageService.addMessage('Поиск программы запущен', MessageType.Info);
+  }
 }

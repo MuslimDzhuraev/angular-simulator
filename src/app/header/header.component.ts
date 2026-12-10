@@ -1,5 +1,7 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { DatePipe } from '@angular/common';
+import { MessageService } from '../services/message.service';
+import { MessageType } from '../models/message-type';
 
 @Component({
   selector: 'app-header',
@@ -14,6 +16,8 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   private timerId: any;
 
+  constructor(public messageService: MessageService) {}
+
   public ngOnInit(): void {
     this.timerId = setInterval(() => {
       this.currentDate = new Date();
@@ -21,6 +25,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   }
 
   public isTimerVisible: boolean = true;
+
   public ngOnDestroy(): void {
     clearInterval(this.timerId);
   }
@@ -37,5 +42,9 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   public toggleView(): void {
     this.isTimerVisible = !this.isTimerVisible;
+  }
+
+  public onConsultationClick(): void {
+    this.messageService.addMessage('Заявка на консультацию отправлена!', MessageType.Success);
   }
 }

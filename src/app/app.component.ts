@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { HeroComponent } from './hero/hero.component';
 import { AboutComponent } from './about/about.component';
 import { ProgramsComponent } from './programs/programs.component';
@@ -6,10 +7,25 @@ import { FormsModule } from '@angular/forms';
 import { Color } from '../enums/color';
 import { Collection } from '../collection';
 import { sum, formatText, filteredUsers, usersWithEmails, usersStartingWithM } from './training';
+import { DestinationsComponent } from './destinations/destinations.component';
+import { BlogComponent } from './blog/blog.component';
+
+import { MessageService } from './services/message.service';
+import { LocalStorageService } from './services/local-storage.service';
+import { MessageType } from './models/message-type';
+
 
 @Component({
   selector: 'app-root',
-  imports: [AboutComponent, ProgramsComponent, HeroComponent, FormsModule],
+  imports: [
+    CommonModule,
+    AboutComponent,
+    ProgramsComponent,
+    HeroComponent,
+    FormsModule,
+    DestinationsComponent,
+    BlogComponent,
+],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
@@ -23,7 +39,12 @@ export class AppComponent implements OnInit {
   public myUsersWithEmails = usersWithEmails;
   public myUsersStartingWithM = usersStartingWithM;
 
-  constructor() {
+  public MessageType = MessageType;
+
+  constructor(
+    public messageService: MessageService,
+    private localStorageService: LocalStorageService,
+  ) {
     this.saveLastVisit();
     this.saveVisitCount();
     console.log('Красный основной:', this.isPrimaryColor(Color.Red));
@@ -66,17 +87,17 @@ export class AppComponent implements OnInit {
 
   private saveLastVisit(): void {
     const now = new Date();
-    localStorage.setItem('lastVisitDate', now.toString());
+    this.localStorageService.setItem('lastVisitDate', now.toString());
   }
 
   private saveVisitCount(): void {
-    const savedCount = localStorage.getItem('visitCount');
+    const savedCount = this.localStorageService.getItem<string>('visitCount');
 
     if (savedCount) {
       const newCount = Number(savedCount) + 1;
-      localStorage.setItem('visitCount', newCount.toString());
+      this.localStorageService.setItem('visitCount', newCount.toString());
     } else {
-      localStorage.setItem('visitCount', '1');
+      this.localStorageService.setItem('visitCount', '1');
     }
   }
 }
