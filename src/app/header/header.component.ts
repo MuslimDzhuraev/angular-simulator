@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, inject, OnInit, OnDestroy } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { MessageService } from '../services/message.service';
 import { MessageType } from '../models/message-type';
@@ -16,7 +16,8 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   private timerId: any;
 
-  constructor(public messageService: MessageService) {}
+  public messageService: MessageService = inject(MessageService);
+  constructor() {}
 
   public ngOnInit(): void {
     this.timerId = setInterval(() => {
@@ -45,6 +46,6 @@ export class HeaderComponent implements OnInit, OnDestroy {
   }
 
   public onConsultationClick(): void {
-    this.messageService.addMessage('Заявка на консультацию отправлена!', MessageType.Success);
+    this.messageService.addMessage('Заявка на консультацию отправлена!', MessageType.SUCCESS);
   }
 }

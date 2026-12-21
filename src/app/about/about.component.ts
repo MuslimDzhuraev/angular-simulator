@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MessageService } from '../services/message.service';
 import { MessageType } from '../models/message-type';
 
@@ -9,10 +9,11 @@ import { MessageType } from '../models/message-type';
   styleUrl: './about.component.scss',
 })
 export class AboutComponent {
-  constructor(public messageService: MessageService) {}
+  public messageService: MessageService = inject(MessageService);
+  constructor() {}
 
   public onDetailsClick(event: Event): void {
     event.preventDefault();
-    this.messageService.addMessage('Программа тура скоро появится', MessageType.Warn);
+    this.messageService.addMessage('Программа тура скоро появится', MessageType.WARN);
   }
 }
