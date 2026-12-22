@@ -9,10 +9,9 @@ import { MessageType } from '../models/message-type';
   styleUrl: './blog.component.scss',
 })
 export class BlogComponent {
-
   constructor(public messageService: MessageService) {}
 
   public onMoreArticlesClick(): void {
-    this.messageService.addMessage('Больше материалов пока нет', MessageType.Error);
+    this.messageService.showError('Больше материалов пока нет');
   }
 }
