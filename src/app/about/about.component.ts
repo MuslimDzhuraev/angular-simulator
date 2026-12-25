@@ -14,6 +14,6 @@ export class AboutComponent {
 
   public onDetailsClick(event: Event): void {
     event.preventDefault();
-    this.messageService.addMessage('Программа тура скоро появится', MessageType.WARN);
+    this.messageService.showWarn('Программа тура скоро появится');
   }
 }
